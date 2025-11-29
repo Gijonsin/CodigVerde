@@ -16,6 +16,20 @@
 		AC7963AB2ED91D2F00BEF85A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = AC7963AA2ED91D2F00BEF85A /* main.m */; };
 		AC7963B62ED92E3400BEF85A /* F25_Bank_Printer.otf in Resources */ = {isa = PBXBuildFile; fileRef = AC7963B22ED92E3400BEF85A /* F25_Bank_Printer.otf */; };
 		AC7963B72ED92E3400BEF85A /* F25_Bank_Printer_Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = AC7963B32ED92E3400BEF85A /* F25_Bank_Printer_Bold.otf */; };
+		ACC7833D2EDA5B840004629D /* DataManager.m in Sources */ = {isa = PBXBuildFile; fileRef = ACC7833C2EDA5B840004629D /* DataManager.m */; };
+		ACC783412EDA5C6D0004629D /* RecyclingViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = ACC7833F2EDA5C6D0004629D /* RecyclingViewController.m */; };
+		ACC783422EDA5C6D0004629D /* RecyclingViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ACC783402EDA5C6D0004629D /* RecyclingViewController.xib */; };
+		ACC7834B2EDA646D0004629D /* EnergyViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = ACC783492EDA646D0004629D /* EnergyViewController.m */; };
+		ACC7834C2EDA646D0004629D /* EnergyViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ACC7834A2EDA646D0004629D /* EnergyViewController.xib */; };
+		ACC783502EDA68440004629D /* WaterViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = ACC7834E2EDA68430004629D /* WaterViewController.m */; };
+		ACC783512EDA68440004629D /* WaterViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ACC7834F2EDA68430004629D /* WaterViewController.xib */; };
+		ACC783552EDA68F40004629D /* TransportViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = ACC783532EDA68F40004629D /* TransportViewController.m */; };
+		ACC783562EDA68F40004629D /* TransportViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ACC783542EDA68F40004629D /* TransportViewController.xib */; };
+		ACC7835A2EDA6CAC0004629D /* DashBoardViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = ACC783582EDA6CAC0004629D /* DashBoardViewController.m */; };
+		ACC7835B2EDA6CAC0004629D /* DashBoardViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ACC783592EDA6CAC0004629D /* DashBoardViewController.xib */; };
+		ACC7835E2EDA6FB50004629D /* HistoryCell.m in Sources */ = {isa = PBXBuildFile; fileRef = ACC7835D2EDA6FB50004629D /* HistoryCell.m */; };
+		ACC783622EDA72240004629D /* HistoryViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = ACC783602EDA72240004629D /* HistoryViewController.m */; };
+		ACC783632EDA72240004629D /* HistoryViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ACC783612EDA72240004629D /* HistoryViewController.xib */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -33,6 +47,28 @@
 		AC7963AA2ED91D2F00BEF85A /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
 		AC7963B22ED92E3400BEF85A /* F25_Bank_Printer.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = F25_Bank_Printer.otf; sourceTree = "<group>"; };
 		AC7963B32ED92E3400BEF85A /* F25_Bank_Printer_Bold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = F25_Bank_Printer_Bold.otf; sourceTree = "<group>"; };
+		ACC7833B2EDA5B840004629D /* DataManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DataManager.h; sourceTree = "<group>"; };
+		ACC7833C2EDA5B840004629D /* DataManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DataManager.m; sourceTree = "<group>"; };
+		ACC7833E2EDA5C6D0004629D /* RecyclingViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RecyclingViewController.h; sourceTree = "<group>"; };
+		ACC7833F2EDA5C6D0004629D /* RecyclingViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = RecyclingViewController.m; sourceTree = "<group>"; };
+		ACC783402EDA5C6D0004629D /* RecyclingViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RecyclingViewController.xib; sourceTree = "<group>"; };
+		ACC783482EDA646D0004629D /* EnergyViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = EnergyViewController.h; sourceTree = "<group>"; };
+		ACC783492EDA646D0004629D /* EnergyViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EnergyViewController.m; sourceTree = "<group>"; };
+		ACC7834A2EDA646D0004629D /* EnergyViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = EnergyViewController.xib; sourceTree = "<group>"; };
+		ACC7834D2EDA68430004629D /* WaterViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WaterViewController.h; sourceTree = "<group>"; };
+		ACC7834E2EDA68430004629D /* WaterViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = WaterViewController.m; sourceTree = "<group>"; };
+		ACC7834F2EDA68430004629D /* WaterViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = WaterViewController.xib; sourceTree = "<group>"; };
+		ACC783522EDA68F40004629D /* TransportViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TransportViewController.h; sourceTree = "<group>"; };
+		ACC783532EDA68F40004629D /* TransportViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TransportViewController.m; sourceTree = "<group>"; };
+		ACC783542EDA68F40004629D /* TransportViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TransportViewController.xib; sourceTree = "<group>"; };
+		ACC783572EDA6CAC0004629D /* DashBoardViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DashBoardViewController.h; sourceTree = "<group>"; };
+		ACC783582EDA6CAC0004629D /* DashBoardViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DashBoardViewController.m; sourceTree = "<group>"; };
+		ACC783592EDA6CAC0004629D /* DashBoardViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DashBoardViewController.xib; sourceTree = "<group>"; };
+		ACC7835C2EDA6FB50004629D /* HistoryCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HistoryCell.h; sourceTree = "<group>"; };
+		ACC7835D2EDA6FB50004629D /* HistoryCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HistoryCell.m; sourceTree = "<group>"; };
+		ACC7835F2EDA72240004629D /* HistoryViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HistoryViewController.h; sourceTree = "<group>"; };
+		ACC783602EDA72240004629D /* HistoryViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HistoryViewController.m; sourceTree = "<group>"; };
+		ACC783612EDA72240004629D /* HistoryViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HistoryViewController.xib; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -72,12 +108,34 @@
 				AC79639E2ED91D2A00BEF85A /* ViewController.h */,
 				AC79639F2ED91D2A00BEF85A /* ViewController.m */,
 				AC7963A12ED91D2A00BEF85A /* Main.storyboard */,
+				ACC7833B2EDA5B840004629D /* DataManager.h */,
+				ACC7833C2EDA5B840004629D /* DataManager.m */,
+				ACC7833E2EDA5C6D0004629D /* RecyclingViewController.h */,
+				ACC7833F2EDA5C6D0004629D /* RecyclingViewController.m */,
+				ACC783402EDA5C6D0004629D /* RecyclingViewController.xib */,
 				AC7963A42ED91D2F00BEF85A /* Assets.xcassets */,
 				AC7963A62ED91D2F00BEF85A /* LaunchScreen.storyboard */,
 				AC7963A92ED91D2F00BEF85A /* Info.plist */,
 				AC7963AA2ED91D2F00BEF85A /* main.m */,
 				AC7963B32ED92E3400BEF85A /* F25_Bank_Printer_Bold.otf */,
 				AC7963B22ED92E3400BEF85A /* F25_Bank_Printer.otf */,
+				ACC783482EDA646D0004629D /* EnergyViewController.h */,
+				ACC783492EDA646D0004629D /* EnergyViewController.m */,
+				ACC7834A2EDA646D0004629D /* EnergyViewController.xib */,
+				ACC7834D2EDA68430004629D /* WaterViewController.h */,
+				ACC7834E2EDA68430004629D /* WaterViewController.m */,
+				ACC7834F2EDA68430004629D /* WaterViewController.xib */,
+				ACC783522EDA68F40004629D /* TransportViewController.h */,
+				ACC783532EDA68F40004629D /* TransportViewController.m */,
+				ACC783542EDA68F40004629D /* TransportViewController.xib */,
+				ACC783572EDA6CAC0004629D /* DashBoardViewController.h */,
+				ACC783582EDA6CAC0004629D /* DashBoardViewController.m */,
+				ACC783592EDA6CAC0004629D /* DashBoardViewController.xib */,
+				ACC7835C2EDA6FB50004629D /* HistoryCell.h */,
+				ACC7835D2EDA6FB50004629D /* HistoryCell.m */,
+				ACC7835F2EDA72240004629D /* HistoryViewController.h */,
+				ACC783602EDA72240004629D /* HistoryViewController.m */,
+				ACC783612EDA72240004629D /* HistoryViewController.xib */,
 			);
 			path = CodigoVerde;
 			sourceTree = "<group>";
@@ -140,10 +198,16 @@
 			buildActionMask = 2147483647;
 			files = (
 				AC7963B62ED92E3400BEF85A /* F25_Bank_Printer.otf in Resources */,
+				ACC783422EDA5C6D0004629D /* RecyclingViewController.xib in Resources */,
+				ACC783512EDA68440004629D /* WaterViewController.xib in Resources */,
 				AC7963A82ED91D2F00BEF85A /* LaunchScreen.storyboard in Resources */,
+				ACC783562EDA68F40004629D /* TransportViewController.xib in Resources */,
+				ACC783632EDA72240004629D /* HistoryViewController.xib in Resources */,
+				ACC7834C2EDA646D0004629D /* EnergyViewController.xib in Resources */,
 				AC7963A52ED91D2F00BEF85A /* Assets.xcassets in Resources */,
 				AC7963A32ED91D2A00BEF85A /* Main.storyboard in Resources */,
 				AC7963B72ED92E3400BEF85A /* F25_Bank_Printer_Bold.otf in Resources */,
+				ACC7835B2EDA6CAC0004629D /* DashBoardViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -155,9 +219,17 @@
 			buildActionMask = 2147483647;
 			files = (
 				AC7963A02ED91D2A00BEF85A /* ViewController.m in Sources */,
+				ACC783412EDA5C6D0004629D /* RecyclingViewController.m in Sources */,
+				ACC783552EDA68F40004629D /* TransportViewController.m in Sources */,
+				ACC7835A2EDA6CAC0004629D /* DashBoardViewController.m in Sources */,
+				ACC783502EDA68440004629D /* WaterViewController.m in Sources */,
+				ACC7835E2EDA6FB50004629D /* HistoryCell.m in Sources */,
+				ACC7833D2EDA5B840004629D /* DataManager.m in Sources */,
 				AC79639A2ED91D2A00BEF85A /* AppDelegate.m in Sources */,
+				ACC7834B2EDA646D0004629D /* EnergyViewController.m in Sources */,
 				AC7963AB2ED91D2F00BEF85A /* main.m in Sources */,
 				AC79639D2ED91D2A00BEF85A /* SceneDelegate.m in Sources */,
+				ACC783622EDA72240004629D /* HistoryViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
