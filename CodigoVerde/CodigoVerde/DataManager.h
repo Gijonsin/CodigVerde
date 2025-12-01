@@ -16,6 +16,10 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, strong) NSMutableArray *activityHistory; // pars el historial
 
+
+@property (nonatomic, strong) NSMutableArray *dailyChallenges;
+@property (nonatomic, strong) NSMutableArray *weeklyChallenges;
+
 // Método para obtener la instancia compartida (el Singleton)
 + (instancetype)sharedManager;
 
@@ -27,6 +31,12 @@ NS_ASSUME_NONNULL_BEGIN
 // Métodos para obtener sumas filtradas por tiempo
 - (double)getCo2ForToday;
 - (double)getCo2ForThisWeek;
+
+// Método para generar/resetear retos si cambió el día
+- (void)checkAndRefreshChallenges;
+
+// Método para marcar un reto (saber si es diario o semanal por el tipo)
+- (void)completeChallenge:(int)index type:(NSString *)type;
 
 @end
 

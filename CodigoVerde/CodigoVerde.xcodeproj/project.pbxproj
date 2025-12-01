@@ -30,6 +30,7 @@
 		ACC7835E2EDA6FB50004629D /* HistoryCell.m in Sources */ = {isa = PBXBuildFile; fileRef = ACC7835D2EDA6FB50004629D /* HistoryCell.m */; };
 		ACC783622EDA72240004629D /* HistoryViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = ACC783602EDA72240004629D /* HistoryViewController.m */; };
 		ACC783632EDA72240004629D /* HistoryViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ACC783612EDA72240004629D /* HistoryViewController.xib */; };
+		ACCE77F82EDE4A040048005F /* ChallengeCell.m in Sources */ = {isa = PBXBuildFile; fileRef = ACCE77F72EDE4A040048005F /* ChallengeCell.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -69,6 +70,8 @@
 		ACC7835F2EDA72240004629D /* HistoryViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HistoryViewController.h; sourceTree = "<group>"; };
 		ACC783602EDA72240004629D /* HistoryViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HistoryViewController.m; sourceTree = "<group>"; };
 		ACC783612EDA72240004629D /* HistoryViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HistoryViewController.xib; sourceTree = "<group>"; };
+		ACCE77F62EDE4A040048005F /* ChallengeCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ChallengeCell.h; sourceTree = "<group>"; };
+		ACCE77F72EDE4A040048005F /* ChallengeCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ChallengeCell.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -136,6 +139,8 @@
 				ACC7835F2EDA72240004629D /* HistoryViewController.h */,
 				ACC783602EDA72240004629D /* HistoryViewController.m */,
 				ACC783612EDA72240004629D /* HistoryViewController.xib */,
+				ACCE77F62EDE4A040048005F /* ChallengeCell.h */,
+				ACCE77F72EDE4A040048005F /* ChallengeCell.m */,
 			);
 			path = CodigoVerde;
 			sourceTree = "<group>";
@@ -230,6 +235,7 @@
 				AC7963AB2ED91D2F00BEF85A /* main.m in Sources */,
 				AC79639D2ED91D2A00BEF85A /* SceneDelegate.m in Sources */,
 				ACC783622EDA72240004629D /* HistoryViewController.m in Sources */,
+				ACCE77F82EDE4A040048005F /* ChallengeCell.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -32,6 +32,9 @@
             sharedInstance.activityHistory = [[NSMutableArray alloc] init];
         }
         
+        //Verificar y cargar retos
+        [sharedInstance checkAndRefreshChallenges];
+        
         NSLog(@"Datos cargados. Total CO2: %.2f | Entradas: %lu", sharedInstance.totalCo2, (unsigned long)sharedInstance.activityHistory.count);
     });
     return sharedInstance;
@@ -84,14 +87,21 @@
     
     NSCalendar *calendar = [NSCalendar currentCalendar];
     
-    for (NSDictionary *entry in self.activityHistory) {
-        NSDate *entryDate = entry[@"date"];
-        
-        // Comparamos si es el mismo día que 'hoy'
-        if ([calendar isDateInToday:entryDate]) {
-            totalToday += [entry[@"co2"] doubleValue];
+    // 1. Sumar Actividades del Historial
+        for (NSDictionary *entry in self.activityHistory) {
+            NSDate *entryDate = entry[@"date"];
+            if ([calendar isDateInToday:entryDate]) {
+                totalToday += [entry[@"co2"] doubleValue];
+            }
         }
-    }
+        
+        // 2. Sumar Desafíos DIARIOS completados
+        // Recorremos la lista de retos diarios y si tienen check, sumamos su premio
+        for (NSDictionary *challenge in self.dailyChallenges) {
+            if ([challenge[@"completed"] boolValue]) {
+                totalToday += [challenge[@"reward"] doubleValue];
+            }
+        }
     return totalToday;
 }
 
@@ -100,20 +110,113 @@
     
     NSCalendar *calendar = [NSCalendar currentCalendar];
     NSDate *now = [NSDate date];
-    
-    // Obtenemos la semana actual del año
     NSInteger currentWeek = [calendar component:NSCalendarUnitWeekOfYear fromDate:now];
     
+    // 1. Sumar Actividades de la Semana (Lo que ya hacía)
     for (NSDictionary *entry in self.activityHistory) {
         NSDate *entryDate = entry[@"date"];
         NSInteger entryWeek = [calendar component:NSCalendarUnitWeekOfYear fromDate:entryDate];
         
-        // Si es la misma semana, sumamos
         if (currentWeek == entryWeek) {
             totalWeek += [entry[@"co2"] doubleValue];
         }
     }
+    
+    // 2. NUEVO: Sumar Desafíos DIARIOS completados (también cuentan para la semana)
+    for (NSDictionary *challenge in self.dailyChallenges) {
+        if ([challenge[@"completed"] boolValue]) {
+            totalWeek += [challenge[@"reward"] doubleValue];
+        }
+    }
+    
+    // 3. NUEVO: Sumar Desafíos SEMANALES completados
+    for (NSDictionary *challenge in self.weeklyChallenges) {
+        if ([challenge[@"completed"] boolValue]) {
+            totalWeek += [challenge[@"reward"] doubleValue];
+        }
+    }
+    
     return totalWeek;
+}
+
+// Método para generar retos diarios
+- (NSArray *)generateDailyChallenges {
+    return @[
+        [@{ @"title": @"Usa termo de agua", @"completed": @NO, @"reward": @2.0 } mutableCopy],
+        [@{ @"title": @"Apaga luces 1h", @"completed": @NO, @"reward": @1.5 } mutableCopy],
+        [@{ @"title": @"Recicla una botella", @"completed": @NO, @"reward": @3.0 } mutableCopy]
+    ];
+}
+
+// Método para generar retos semanales
+- (NSArray *)generateWeeklyChallenges {
+    return @[
+        [@{ @"title": @"Sin carne 2 días", @"completed": @NO, @"reward": @10.0 } mutableCopy],
+        [@{ @"title": @"Camina 10km en total", @"completed": @NO, @"reward": @15.0 } mutableCopy],
+        [@{ @"title": @"Planta un árbol/planta", @"completed": @NO, @"reward": @20.0 } mutableCopy]
+    ];
+}
+
+- (void)checkAndRefreshChallenges {
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    NSDate *lastDailyDate = [defaults objectForKey:@"lastDailyUpdate"];
+    
+    // Si no hay fecha guardada o NO es hoy, reseteamos los diarios
+    if (!lastDailyDate || ![[NSCalendar currentCalendar] isDateInToday:lastDailyDate]) {
+        self.dailyChallenges = [[self generateDailyChallenges] mutableCopy];
+        [defaults setObject:[NSDate date] forKey:@"lastDailyUpdate"]; // Guardamos "hoy" como última vez
+        [defaults setObject:self.dailyChallenges forKey:@"dailyChallenges"]; // Guardamos la lista nueva
+    } else {
+        // Si es el mismo día, cargamos los que ya teníamos (para no perder los checks)
+        self.dailyChallenges = [[defaults objectForKey:@"dailyChallenges"] mutableCopy];
+    }
+    
+    // Hacemos lo mismo para los semanales (simplificado: si pasaron 7 días o no existe)
+    // Para este proyecto escolar, podemos usar la misma lógica diaria o una simple validación si existen
+    if (![defaults objectForKey:@"weeklyChallenges"]) {
+        self.weeklyChallenges = [[self generateWeeklyChallenges] mutableCopy];
+        [defaults setObject:self.weeklyChallenges forKey:@"weeklyChallenges"];
+    } else {
+        self.weeklyChallenges = [[defaults objectForKey:@"weeklyChallenges"] mutableCopy];
+    }
+    
+    [defaults synchronize];
+}
+
+- (void)completeChallenge:(int)index type:(NSString *)type {
+    NSMutableArray *targetList;
+    NSString *key;
+    
+    if ([type isEqualToString:@"daily"]) {
+        targetList = self.dailyChallenges;
+        key = @"dailyChallenges";
+    } else {
+        targetList = self.weeklyChallenges;
+        key = @"weeklyChallenges";
+    }
+    
+    // Obtener el reto
+    NSMutableDictionary *challenge = [targetList[index] mutableCopy];
+    BOOL isNowCompleted = ![challenge[@"completed"] boolValue]; // Invertir estado (Toggle)
+    
+    // Guardar nuevo estado
+    challenge[@"completed"] = @(isNowCompleted);
+    targetList[index] = challenge;
+    
+    // --- RECOMPENSA EN EL PROGRESO ---
+    double reward = [challenge[@"reward"] doubleValue];
+    if (isNowCompleted) {
+        self.totalCo2 += reward; // Sumar al total si se completa
+        NSLog(@"¡Reto completado! Ganaste %.1f Kg CO2", reward);
+    } else {
+        self.totalCo2 -= reward; // Restar si se desmarca (se arrepintió)
+    }
+    
+    // Guardar todo en persistencia
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    [defaults setObject:targetList forKey:key];
+    [defaults setDouble:self.totalCo2 forKey:@"totalCo2"]; // Guardar el nuevo total
+    [defaults synchronize];
 }
 
 @end
