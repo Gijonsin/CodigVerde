@@ -53,10 +53,10 @@
     [formatter setDateFormat:@"dd/MM/yyyy"];
     NSString *dateString = [formatter stringFromDate:data[@"date"]];
     
-    cell.lblDate.text = [NSString stringWithFormat:@"Fecha: %@", dateString];
-    cell.lblType.text = [NSString stringWithFormat:@"Actividad: %@", [data[@"type"] capitalizedString]];
-    cell.lblAmount.text = [NSString stringWithFormat:@"Cantidad: %.1f", [data[@"amount"] doubleValue]];
-    cell.lblCo2.text = [NSString stringWithFormat:@"Ahorro: %.2f Kg CO₂", [data[@"co2"] doubleValue]];
+    cell.lblDate.text = [NSString stringWithFormat:@"Date: %@", dateString];
+    cell.lblType.text = [NSString stringWithFormat:@"Activity: %@", [data[@"type"] capitalizedString]];
+    cell.lblAmount.text = [NSString stringWithFormat:@"Amount: %.1f", [data[@"amount"] doubleValue]];
+    cell.lblCo2.text = [NSString stringWithFormat:@"Saving: %.2f Kg CO₂", [data[@"co2"] doubleValue]];
     
     // Un poco de diseño (bordes redondeados para que parezca tarjeta)
     cell.layer.cornerRadius = 10;

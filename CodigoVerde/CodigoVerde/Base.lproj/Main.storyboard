@@ -242,7 +242,7 @@
         <!--Activity Log-->
         <scene sceneID="e4K-91-cM3">
             <objects>
-                <viewController id="Gli-y2-V8H" sceneMemberID="viewController">
+                <viewController id="Gli-y2-V8H" customClass="ActivityLogViewController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="YkA-r7-9zq">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -348,6 +348,9 @@
                         <imageReference key="image" image="leaf.fill" catalog="system" symbolScale="default"/>
                         <color key="badgeColor" red="0.15497103270000001" green="0.50540939799999995" blue="0.1765233866" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                     </tabBarItem>
+                    <connections>
+                        <outlet property="lblTips" destination="LKW-Gi-HpO" id="3XY-Ko-v7I"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="wGy-cV-sSk" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>

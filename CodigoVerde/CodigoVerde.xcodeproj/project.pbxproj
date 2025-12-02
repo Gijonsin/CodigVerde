@@ -16,6 +16,7 @@
 		AC7963AB2ED91D2F00BEF85A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = AC7963AA2ED91D2F00BEF85A /* main.m */; };
 		AC7963B62ED92E3400BEF85A /* F25_Bank_Printer.otf in Resources */ = {isa = PBXBuildFile; fileRef = AC7963B22ED92E3400BEF85A /* F25_Bank_Printer.otf */; };
 		AC7963B72ED92E3400BEF85A /* F25_Bank_Printer_Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = AC7963B32ED92E3400BEF85A /* F25_Bank_Printer_Bold.otf */; };
+		ACC2C8B42EDE680A00BCFEE1 /* ActivityLogViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = ACC2C8B32EDE680A00BCFEE1 /* ActivityLogViewController.m */; };
 		ACC7833D2EDA5B840004629D /* DataManager.m in Sources */ = {isa = PBXBuildFile; fileRef = ACC7833C2EDA5B840004629D /* DataManager.m */; };
 		ACC783412EDA5C6D0004629D /* RecyclingViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = ACC7833F2EDA5C6D0004629D /* RecyclingViewController.m */; };
 		ACC783422EDA5C6D0004629D /* RecyclingViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ACC783402EDA5C6D0004629D /* RecyclingViewController.xib */; };
@@ -48,6 +49,8 @@
 		AC7963AA2ED91D2F00BEF85A /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
 		AC7963B22ED92E3400BEF85A /* F25_Bank_Printer.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = F25_Bank_Printer.otf; sourceTree = "<group>"; };
 		AC7963B32ED92E3400BEF85A /* F25_Bank_Printer_Bold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = F25_Bank_Printer_Bold.otf; sourceTree = "<group>"; };
+		ACC2C8B22EDE680A00BCFEE1 /* ActivityLogViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ActivityLogViewController.h; sourceTree = "<group>"; };
+		ACC2C8B32EDE680A00BCFEE1 /* ActivityLogViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ActivityLogViewController.m; sourceTree = "<group>"; };
 		ACC7833B2EDA5B840004629D /* DataManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DataManager.h; sourceTree = "<group>"; };
 		ACC7833C2EDA5B840004629D /* DataManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DataManager.m; sourceTree = "<group>"; };
 		ACC7833E2EDA5C6D0004629D /* RecyclingViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RecyclingViewController.h; sourceTree = "<group>"; };
@@ -141,6 +144,8 @@
 				ACC783612EDA72240004629D /* HistoryViewController.xib */,
 				ACCE77F62EDE4A040048005F /* ChallengeCell.h */,
 				ACCE77F72EDE4A040048005F /* ChallengeCell.m */,
+				ACC2C8B22EDE680A00BCFEE1 /* ActivityLogViewController.h */,
+				ACC2C8B32EDE680A00BCFEE1 /* ActivityLogViewController.m */,
 			);
 			path = CodigoVerde;
 			sourceTree = "<group>";
@@ -235,6 +240,7 @@
 				AC7963AB2ED91D2F00BEF85A /* main.m in Sources */,
 				AC79639D2ED91D2A00BEF85A /* SceneDelegate.m in Sources */,
 				ACC783622EDA72240004629D /* HistoryViewController.m in Sources */,
+				ACC2C8B42EDE680A00BCFEE1 /* ActivityLogViewController.m in Sources */,
 				ACCE77F82EDE4A040048005F /* ChallengeCell.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

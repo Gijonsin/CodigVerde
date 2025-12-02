@@ -27,6 +27,10 @@
         
         if (savedHistory) {
             sharedInstance.activityHistory = [savedHistory mutableCopy];
+            
+            // ORDENAR AL CARGAR (Más reciente primero) ---
+            NSSortDescriptor *sortDescriptor = [[NSSortDescriptor alloc] initWithKey:@"date" ascending:NO];
+            [sharedInstance.activityHistory sortUsingDescriptors:@[sortDescriptor]];
         } else {
             // Si es la primera vez que se usa la app, creamos una lista vacía
             sharedInstance.activityHistory = [[NSMutableArray alloc] init];
@@ -65,8 +69,13 @@
         @"co2": @(co2Saved)
     };
     
-    // 3. Guardarlo en la lista
+    // Guardarlo en la lista
     [self.activityHistory addObject:entry];
+    
+    // --- ORDENAR INMEDIATAMENTE ---
+    // ascending:NO hace que la fecha más nueva quede en el índice 0 (arriba)
+    NSSortDescriptor *sortDescriptor = [[NSSortDescriptor alloc] initWithKey:@"date" ascending:NO];
+    [self.activityHistory sortUsingDescriptors:@[sortDescriptor]];
     
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
         
@@ -142,18 +151,18 @@
 // Método para generar retos diarios
 - (NSArray *)generateDailyChallenges {
     return @[
-        [@{ @"title": @"Usa termo de agua", @"completed": @NO, @"reward": @2.0 } mutableCopy],
-        [@{ @"title": @"Apaga luces 1h", @"completed": @NO, @"reward": @1.5 } mutableCopy],
-        [@{ @"title": @"Recicla una botella", @"completed": @NO, @"reward": @3.0 } mutableCopy]
+        [@{ @"title": @"Use a reusable water bottle", @"completed": @NO, @"reward": @2.0 } mutableCopy],
+        [@{ @"title": @"Turn the lights off for 1 h", @"completed": @NO, @"reward": @1.5 } mutableCopy],
+        [@{ @"title": @"Recycle a bottle", @"completed": @NO, @"reward": @3.0 } mutableCopy]
     ];
 }
 
 // Método para generar retos semanales
 - (NSArray *)generateWeeklyChallenges {
     return @[
-        [@{ @"title": @"Sin carne 2 días", @"completed": @NO, @"reward": @10.0 } mutableCopy],
-        [@{ @"title": @"Camina 10km en total", @"completed": @NO, @"reward": @15.0 } mutableCopy],
-        [@{ @"title": @"Planta un árbol/planta", @"completed": @NO, @"reward": @20.0 } mutableCopy]
+        [@{ @"title": @"Go meatless for 2 days", @"completed": @NO, @"reward": @10.0 } mutableCopy],
+        [@{ @"title": @"Walk 10 kilometers", @"completed": @NO, @"reward": @15.0 } mutableCopy],
+        [@{ @"title": @"Plant a tree", @"completed": @NO, @"reward": @20.0 } mutableCopy]
     ];
 }
 
@@ -207,7 +216,6 @@
     double reward = [challenge[@"reward"] doubleValue];
     if (isNowCompleted) {
         self.totalCo2 += reward; // Sumar al total si se completa
-        NSLog(@"¡Reto completado! Ganaste %.1f Kg CO2", reward);
     } else {
         self.totalCo2 -= reward; // Restar si se desmarca (se arrepintió)
     }

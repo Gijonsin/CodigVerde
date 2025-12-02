@@ -35,9 +35,9 @@
 // Ponerle título bonito a cada sección
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     if (section == 0) {
-        return @"DESAFÍOS DIARIOS (Gana +2 Kg CO₂)";
+        return @"Daily Challenges (Gain +2 Kg CO₂)";
     } else {
-        return @"DESAFÍOS SEMANALES (Gana +10 Kg CO₂)";
+        return @"Weekly Challenges (Gain +10 Kg CO₂)";
     }
 }
 

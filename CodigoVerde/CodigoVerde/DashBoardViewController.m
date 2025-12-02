@@ -22,9 +22,24 @@
     [super viewWillAppear:animated];
     
     DataManager *data = [DataManager sharedManager];
+    // 1. Definimos la Meta Global (Ejemplo: 100 Kg para empezar)
+    double metaGlobal = 100.0;
+    double totalActual = data.totalCo2;
+    double faltante = metaGlobal - totalActual;
+    // --- LÓGICA DE LA META GENERAL ---
+        
     
-    // 1. Actualizar el total gigante
-    self.lblTotalCo2.text = [NSString stringWithFormat:@"%.2f Kg", data.totalCo2];
+    // Actualizar el total
+    self.lblTotalCo2.text = [NSString stringWithFormat:@"Total amount: %.2f Kg of CO₂", data.totalCo2];
+    
+    // Mostramos cuánto falta
+        if (faltante > 0) {
+            self.lblRemaining.text = [NSString stringWithFormat:@"%.2f Kg to goal %.0f Kg", faltante, metaGlobal];
+            self.lblRemaining.textColor = [UIColor darkGrayColor];
+        } else {
+            self.lblRemaining.text = @"¡Congrats you have achieve the goal! 🎉";
+            self.lblRemaining.textColor = [UIColor systemGreenColor];
+        }
     
     // --- METAS (Valores ejemplo, puedes cambiarlos) ---
     double metaDiaria = 10.0;  // Meta: Ahorrar 10kg al día
